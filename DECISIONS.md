@@ -7,9 +7,12 @@
 - **Graph implementation:** Plain Python is sufficient for a small deterministic traversal; no graph dependency is justified.
 - **Link definition:** Shipping/receiving links require an explicit correlation key plus matching TLC, endpoints, and chronology. Transformations require explicit output/input lot rows.
 - **Accuracy:** Labeled-fixture accuracy is a synthetic regression measure, not evidence of production or regulatory accuracy.
+- **Phase 2 AI boundary:** Structured AI may normalize document labels/formats and draft prose. Confidence gates withhold absent/uncertain candidates before deterministic rules run. AI never supplies completeness, record matching, continuity, or readiness decisions.
+- **Mock-first execution:** `MockAIClient` is the no-key default and is explicitly used by tests/demo. The dormant real adapter uses Responses API Pydantic structured outputs with `gpt-5.6-sol`, verified against current OpenAI documentation on 2026-07-19.
+- **No sending:** KDE requests and FDA summaries are typed `draft` artifacts only. Phase 2 has no approval, state machine, sending, submission, or 24-hour-clock workflow.
 
 Primary references:
 
 - https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-S
 - https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-requirements-additional-traceability-records-certain-foods
-
+- https://developers.openai.com/api/docs/guides/structured-outputs

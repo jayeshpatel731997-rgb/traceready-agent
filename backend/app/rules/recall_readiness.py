@@ -44,7 +44,7 @@ def assess_recall_readiness(
     rows = []
     for cte in chain.ctes:
         row = {
-            "event_date": cte.event_date.isoformat(),
+            "event_date": cte.event_date.isoformat() if cte.event_date else "",
             "cte_type": cte.type,
             "cte_id": cte.id,
             "lot_id": cte.lot_id,

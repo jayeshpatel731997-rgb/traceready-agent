@@ -79,3 +79,59 @@ def load_scenario(name: str) -> tuple[list[CTERecord], list[TransformationLinkRe
     if name == "orphan_receiving":
         return [item for item in ctes if item.id != "ship-distributor"], links
     raise ValueError(f"Unknown scenario: {name}")
+
+
+def run_phase2_demo() -> dict[str, object]:
+    """Headless mock-only extract → deterministic rules → draft demonstration."""
+    from pathlib import Path
+
+    from backend.app.agent.ai_client import MockAIClient
+    from backend.app.agent.drafting import draft_fda_summary, draft_kde_request
+    from backend.app.agent.orchestrator import process_document
+    from backend.app.rules.recall_readiness import assess_recall_readiness
+    from backend.app.rules.traceability_graph import verify_traceability_chain
+
+    docs = Path(__file__).parent / "docs"
+    client = MockAIClient()
+    specifications = (
+        ("origin_initial_pack.txt", "initial_packing", "extracted-origin"),
+        ("shipping_variant.txt", "shipping", "extracted-shipping"),
+        ("receiving_variant.txt", "receiving", "extracted-receiving"),
+    )
+    outcomes = [
+        process_document((docs / name).read_text(encoding="utf-8"), cte_type, cte_id, client)
+        for name, cte_type, cte_id in specifications
+    ]
+    records = [outcome.cte for outcome in outcomes]
+    chain = verify_traceability_chain("RAW-900", records)
+    readiness = assess_recall_readiness(
+        "RAW-900", records, expected_route=("initial_packing", "shipping", "receiving")
+    )
+    summary = draft_fda_summary("RAW-900", readiness, client)
+
+    missing = process_document(
+        (docs / "missing_tlc_source.txt").read_text(encoding="utf-8"),
+        "receiving", "extracted-missing", client,
+    )
+    request = draft_kde_request("Distributor QA", missing.cte, missing.validation, client)
+    result = {
+        "lot_outcomes": {
+            "RAW-900": "ready" if readiness.ready else "not_ready",
+            "BAG-001": "missing_kde" if not missing.validation.complete else "complete",
+        },
+        "normalized_pair": {
+            "shipping": records[1].model_dump(mode="json"),
+            "receiving": records[2].model_dump(mode="json"),
+            "chain_gaps": [gap.model_dump() for gap in chain.gaps],
+        },
+        "ready_lot": readiness.model_dump(mode="json"),
+        "kde_request": request.model_dump(mode="json"),
+        "fda_summary": summary.model_dump(mode="json"),
+    }
+    return result
+
+
+if __name__ == "__main__":
+    import json
+
+    print(json.dumps(run_phase2_demo(), indent=2))

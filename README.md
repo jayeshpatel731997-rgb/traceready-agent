@@ -20,10 +20,13 @@ Deterministic KDE and chain rules; structured AI only for later extraction/draft
 python -m venv .venv
 .\.venv\Scripts\python -m pip install -r backend\requirements.txt
 .\.venv\Scripts\python -m pytest
+.\.venv\Scripts\python -m seed.seed
 .\.venv\Scripts\python -m uvicorn backend.app.main:app --reload
 ```
 
 GNU Make is not installed on the target host; equivalent Make targets are retained for CI/developer convenience.
+
+Phase 2 uses `MockAIClient` automatically when `OPENAI_API_KEY` is absent. The committed tests and headless demo explicitly use the mock and make no network calls. A dormant OpenAI Responses API adapter can be enabled later by a developer-provided local environment key; credentials must never be committed.
 
 ## KPIs
 
@@ -40,4 +43,3 @@ Reserved for the Phase 4 UI.
 3. Transformation output lots retain links to every input lot.
 4. Stable, sortable recall extracts and reproducible gap results.
 5. Governance seams for approval, idempotency, concurrency, escalation, and audit.
-

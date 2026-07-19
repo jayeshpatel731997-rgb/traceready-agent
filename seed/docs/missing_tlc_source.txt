@@ -1,0 +1,6 @@
+SYNTHETIC RECEIVING RECORD — NOT A REAL PARTNER DOCUMENT
+MOCK_FIXTURE: missing_tlc_source
+Lot = BAG-001 | Item = Bagged romaine salad | Qty = 100 | UOM = cases
+From = processor | Deliver To = distributor | Received = 2026-07-05
+Load = SHIP-002 | Invoice = INV-MISSING-1
+TLC source is not present in this document.

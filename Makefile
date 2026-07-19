@@ -1,4 +1,4 @@
-.PHONY: install test run
+.PHONY: install test run demo
 
 install:
 	python -m pip install -r backend/requirements.txt
@@ -9,3 +9,5 @@ test:
 run:
 	python -m uvicorn backend.app.main:app --reload
 
+demo:
+	python -m seed.seed

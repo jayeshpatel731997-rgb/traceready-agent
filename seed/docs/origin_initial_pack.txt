@@ -1,0 +1,5 @@
+SYNTHETIC INITIAL-PACK RECORD — NOT A REAL PARTNER DOCUMENT
+MOCK_FIXTURE: origin_initial_pack
+Packed At = FARM-A | Trace Code = raw-900 | Finished = 2026/07/07
+Commodity = Romaine Lettuce Heads | Count = 100 CS | Pack Ref = PK-900
+

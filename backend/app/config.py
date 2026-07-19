@@ -49,3 +49,10 @@ REQUIRED_KDES_BY_CTE = {
 
 KDE_PROFILES = {"baseline": REQUIRED_KDES_BY_CTE, "romaine_demo": REQUIRED_KDES_BY_CTE}
 
+# Extraction values below this confidence remain visible in ExtractedCTE but
+# are withheld from canonical CTERecord payloads so deterministic rules see a gap.
+MIN_EXTRACTION_CONFIDENCE = 0.80
+
+# Verified against OpenAI's current GPT-5.6 and Structured Outputs docs. This
+# path is dormant unless a user supplies OPENAI_API_KEY in their own environment.
+OPENAI_MODEL = "gpt-5.6-sol"

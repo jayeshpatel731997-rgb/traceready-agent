@@ -1,0 +1,6 @@
+SYNTHETIC RECEIVING RECORD — NOT A REAL PARTNER DOCUMENT
+MOCK_FIXTURE: receiving_variant
+Trace Lot: RAW 900 | Received Item: romaine lettuce heads | Received Qty: 100 cases
+From Loc: farm-a | Received At: processor-b | Receipt Dt: 2026.07.08
+Inbound Ref: LOAD-77 | Receipt: REC-88 | Lot Assigned By: FARM A
+

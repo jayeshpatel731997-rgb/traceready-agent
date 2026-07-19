@@ -1,6 +1,7 @@
 """Pure deterministic lot-chain traversal using explicit edges."""
 
 from collections import defaultdict, deque
+from datetime import date
 from typing import Iterable
 
 from ..schemas import CTERecord, ChainResult, TraceabilityGap, TransformationLinkRecord
@@ -15,6 +16,8 @@ def _shipment_matches(shipping: CTERecord, receiving: CTERecord) -> bool:
         and shipping.lot_id == receiving.lot_id
         and shipping.ship_from == receiving.ship_from
         and shipping.ship_to == receiving.ship_to
+        and shipping.event_date is not None
+        and receiving.event_date is not None
         and shipping.event_date <= receiving.event_date
     )
 
@@ -24,7 +27,7 @@ def verify_traceability_chain(
     ctes: Iterable[CTERecord],
     transformation_links: Iterable[TransformationLinkRecord] = (),
 ) -> ChainResult:
-    records = sorted(list(ctes), key=lambda item: (item.event_date, item.id))
+    records = sorted(list(ctes), key=lambda item: (item.event_date or date.min, item.id))
     links = sorted(
         list(transformation_links), key=lambda item: (item.output_lot_id, item.input_lot_id)
     )

@@ -4,4 +4,4 @@ sqlalchemy
 pydantic>=2
 pytest
 python-dateutil
-
+openai

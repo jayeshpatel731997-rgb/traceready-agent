@@ -1,3 +1,5 @@
 SYNTHETIC INVOICE — NOT A REAL PARTNER DOCUMENT
-Invoice: INV-RETAIL-001 | Lot: BAG-001 | 100 cases
+MOCK_FIXTURE: sample_invoice
+Invoice: INV-RETAIL-001 | Load: SHIP-003 | Lot: BAG-001 | 100 cases | Product: Bagged romaine salad
 Seller: distributor | Recipient: retailer | Receipt date: 2026-07-06
+TLC Source: Processor | TLC Source Location: processor

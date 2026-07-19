@@ -1,5 +1,5 @@
 SYNTHETIC ASN — NOT A REAL PARTNER DOCUMENT
-ASN: DOC-SHIP-DISTRIBUTOR
+MOCK_FIXTURE: sample_asn
+ASN: DOC-SHIP-DISTRIBUTOR | Load: SHIP-002 | TLC Source: Processor
 Lot: BAG-001 | Product: Bagged romaine salad | Quantity: 100 cases
 From: processor | To: distributor | Ship date: 2026-07-05
-
