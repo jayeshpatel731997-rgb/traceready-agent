@@ -1,0 +1,5 @@
+SYNTHETIC ASN — NOT A REAL PARTNER DOCUMENT
+ASN: DOC-SHIP-DISTRIBUTOR
+Lot: BAG-001 | Product: Bagged romaine salad | Quantity: 100 cases
+From: processor | To: distributor | Ship date: 2026-07-05
+

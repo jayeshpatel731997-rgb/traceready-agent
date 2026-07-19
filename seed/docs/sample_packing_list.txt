@@ -1,0 +1,5 @@
+SYNTHETIC PACKING LIST — NOT A REAL PARTNER DOCUMENT
+Packing list: DOC-TRANSFORM
+Input lot: RAW-001 | Output lot: BAG-001
+Product: Bagged romaine salad | Quantity: 100 cases | Date: 2026-07-04
+

@@ -1,2 +1,1148 @@
-[]
-
+[
+  {
+    "id": "labeled-01",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-01",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-001",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-001",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-02",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-02",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-002",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-002",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-03",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-03",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-003",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-003",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-04",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-04",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-004",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-004",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-05",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-05",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-005",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-005",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-06",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-06",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-006",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-006",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-07",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-07",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-007",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-007",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-08",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-08",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-008",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-008",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-09",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-09",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-009",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-009",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-10",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-10",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-010",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-010",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-11",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-11",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-011",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-011",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-12",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-12",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-012",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-012",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-13",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-13",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-013",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-013",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-14",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-14",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-014",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-014",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-15",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-15",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-015",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-015",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-16",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-16",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-016",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-016",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-17",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-17",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-017",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-017",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-18",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-18",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-018",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-018",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-19",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-19",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-019",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-019",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-20",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-20",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-020",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-020",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-21",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-21",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-021",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-021",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-22",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-22",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-022",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-022",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-23",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-23",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-023",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-023",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-24",
+    "expected_complete": true,
+    "cte": {
+      "id": "labeled-24",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-024",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-024",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-25",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-25",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-025",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-025",
+      "kde_payload": {
+        "tlc": "bad lot",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-26",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-26",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-026",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-026",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 0,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-27",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-27",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-027",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-027",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": " "
+      }
+    }
+  },
+  {
+    "id": "labeled-28",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-28",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-028",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-028",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-29",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-29",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-029",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-029",
+      "kde_payload": {
+        "tlc": "bad lot",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-30",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-30",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-030",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-030",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 0,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-31",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-31",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-031",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-031",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": " "
+      }
+    }
+  },
+  {
+    "id": "labeled-32",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-32",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-032",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-032",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-33",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-33",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-033",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-033",
+      "kde_payload": {
+        "tlc": "bad lot",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-34",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-34",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-034",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-034",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 0,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-35",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-35",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-035",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-035",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": " "
+      }
+    }
+  },
+  {
+    "id": "labeled-36",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-36",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-036",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-036",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-37",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-37",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-037",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-037",
+      "kde_payload": {
+        "tlc": "bad lot",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-38",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-38",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-038",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-038",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 0,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-39",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-39",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-039",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-039",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": " "
+      }
+    }
+  },
+  {
+    "id": "labeled-40",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-40",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-040",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-040",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-41",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-41",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-041",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-041",
+      "kde_payload": {
+        "tlc": "bad lot",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-42",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-42",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-042",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-042",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 0,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-43",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-43",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-043",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-043",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": " "
+      }
+    }
+  },
+  {
+    "id": "labeled-44",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-44",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-044",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-044",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-45",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-45",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-045",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-045",
+      "kde_payload": {
+        "tlc": "bad lot",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-46",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-46",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-046",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-046",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 0,
+        "unit_of_measure": "cases"
+      }
+    }
+  },
+  {
+    "id": "labeled-47",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-47",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-047",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-047",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source": "Processor",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": " "
+      }
+    }
+  },
+  {
+    "id": "labeled-48",
+    "expected_complete": false,
+    "cte": {
+      "id": "labeled-48",
+      "type": "shipping",
+      "party_id": "processor",
+      "lot_id": "lot-bag",
+      "event_date": "2026-07-05",
+      "ship_from": "processor",
+      "ship_to": "distributor",
+      "shipment_link_id": "LINK-048",
+      "reference_doc_type": "ASN",
+      "reference_doc_number": "ASN-048",
+      "kde_payload": {
+        "tlc": "BAG-001",
+        "tlc_source_location": "processor",
+        "product_description": "Bagged romaine salad",
+        "quantity": 100,
+        "unit_of_measure": "cases"
+      }
+    }
+  }
+]

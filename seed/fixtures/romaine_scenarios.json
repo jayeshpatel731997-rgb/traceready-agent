@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "product": {"name": "Bagged romaine salad", "ftl_category": "fresh-cut produce", "in_scope": true},
+  "parties": ["farm", "cooler", "processor", "distributor", "retailer"],
+  "lots": [
+    {"id": "lot-raw", "tlc": "RAW-001"},
+    {"id": "lot-bag", "tlc": "BAG-001", "transformed_from": ["lot-raw"]}
+  ],
+  "scenarios": {
+    "ready": "Complete expected route and explicit links",
+    "missing_kde": "Distributor receipt omits tlc_source",
+    "unlinked_transformation": "BAG-001 has no input-lot edge",
+    "orphan_receiving": "Distributor receipt has no upstream shipping record"
+  }
+}
