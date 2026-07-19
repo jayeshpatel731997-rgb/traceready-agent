@@ -13,6 +13,10 @@
 - **Date normalization:** ISO `YYYY-MM-DD`, dotted `YYYY.MM.DD`, and explicitly assumed U.S. `MM/DD/YYYY` are accepted. Other formats are withheld as gaps rather than guessed.
 - **Mock-first execution:** `MockAIClient` is the no-key default and is explicitly used by tests/demo. The dormant real adapter uses Responses API Pydantic structured outputs with `gpt-5.6-sol`, verified against current OpenAI documentation on 2026-07-19.
 - **No sending:** KDE requests and FDA summaries are typed `draft` artifacts only. Phase 2 has no approval, state machine, sending, submission, or 24-hour-clock workflow.
+- **Approval gates:** Partner KDE communication and FDA submission require a non-automated `approved_by`, an `approved_at` within the request lifetime, an idempotency key, and append-only audit attribution.
+- **Near-deadline horizon:** Four hours remaining triggers deterministic escalation for unresolved requests. This is a prototype workflow assumption, not an FDA requirement.
+- **Escalation recovery:** `escalated → gathering` is allowed because `closed` is the only terminal state; this lets human-led remediation resume after escalation.
+- **Audit immutability:** The application exposes append-only creation/read helpers and ORM mutation guards reject update/delete. Database-level privileges/triggers belong to a later deployment hardening phase.
 
 Primary references:
 

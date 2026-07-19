@@ -3,6 +3,10 @@
 # FDA requests generally require records/sortable output within 24 hours.
 FDA_REQUEST_RESPONSE_HOURS = 24
 
+# Prototype operational threshold: escalate unresolved requests with four hours
+# or less remaining. This is a workflow assumption, not an FDA rule.
+NEAR_DEADLINE_HOURS = 4
+
 # Prototype forcing-function date. See DECISIONS.md for the enforcement caveat.
 COMPLIANCE_DATE = "2028-07-20"
 

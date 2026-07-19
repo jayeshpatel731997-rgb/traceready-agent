@@ -3,7 +3,7 @@
 from datetime import date, datetime, timezone
 from typing import Any
 
-from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, JSON, String, UniqueConstraint
+from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, JSON, String, UniqueConstraint, event
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .db import Base
@@ -88,7 +88,38 @@ class AuditEvent(Base):
     deadline_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
+class TraceabilityRequest(Base):
+    __tablename__ = "traceability_requests"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    target_lot_id: Mapped[str] = mapped_column(String(64), index=True)
+    state: Mapped[str] = mapped_column(String(32), default="open", index=True)
+    opened_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    deadline_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+    version: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    __mapper_args__ = {"version_id_col": version}
+
+
+class IdempotencyRecord(Base):
+    __tablename__ = "idempotency_records"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    request_id: Mapped[str] = mapped_column(ForeignKey("traceability_requests.id"), index=True)
+    action: Mapped[str] = mapped_column(String(64))
+    idempotency_key: Mapped[str] = mapped_column(String(100))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+    __table_args__ = (UniqueConstraint("request_id", "action", "idempotency_key"),)
+
+
+def _reject_audit_mutation(_mapper: object, _connection: object, _target: AuditEvent) -> None:
+    raise RuntimeError("AuditEvent rows are append-only")
+
+
+event.listen(AuditEvent, "before_update", _reject_audit_mutation)
+event.listen(AuditEvent, "before_delete", _reject_audit_mutation)
+
+
 __all__ = [
     "Party", "Product", "TraceabilityLot", "CTE", "TransformationLink",
     "KDEValidationResult", "TraceabilityGap", "RecallReadinessResult", "AuditEvent",
+    "TraceabilityRequest", "IdempotencyRecord",
 ]

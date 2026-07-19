@@ -28,6 +28,8 @@ GNU Make is not installed on the target host; equivalent Make targets are retain
 
 Phase 2 uses `MockAIClient` automatically when `OPENAI_API_KEY` is absent. The committed tests and headless demo explicitly use the mock and make no network calls. A dormant OpenAI Responses API adapter can be enabled later by a developer-provided local environment key; credentials must never be committed.
 
+The headless demo now also runs the Phase 3 governed request lifecycle: ready submission, missing-KDE partner remediation, and near-deadline escalation. No API or UI is included.
+
 ## KPIs
 
 Recall-readiness rate, blocking gaps, chain continuity, validation accuracy, and time remaining in the 24-hour window.

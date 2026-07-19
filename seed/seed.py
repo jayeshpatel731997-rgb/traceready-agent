@@ -131,7 +131,104 @@ def run_phase2_demo() -> dict[str, object]:
     return result
 
 
+def run_phase3_demo() -> dict[str, object]:
+    """Run three governed requests entirely in-memory and offline."""
+    from datetime import datetime, timedelta, timezone
+
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import sessionmaker
+
+    from backend.app.agent.ai_client import MockAIClient
+    from backend.app.agent.orchestrator import TraceabilityOrchestrator
+    from backend.app.audit import audit_events_for
+    from backend.app.db import Base
+    from backend.app.lifecycle import Approval, TraceabilityRequestService
+
+    engine = create_engine("sqlite:///:memory:")
+    Base.metadata.create_all(engine)
+    session = sessionmaker(bind=engine, expire_on_commit=False)()
+    service = TraceabilityRequestService(session)
+    orchestrator = TraceabilityOrchestrator(service, MockAIClient())
+    opened = datetime(2026, 7, 10, 8, tzinfo=timezone.utc)
+
+    # (a) Complete lot: ready, human-approved submission, closed.
+    ready_ctes, ready_links = load_scenario("ready")
+    ready_result = orchestrator.detect_and_evaluate(
+        "REQ-READY", "lot-bag", opened, ready_ctes, ready_links, ROMAINE_EXPECTED_ROUTE, opened,
+    )
+    orchestrator.submit(
+        "REQ-READY", ready_result, Approval("qa-director", opened + timedelta(minutes=30)),
+        "submit-ready-v1", opened + timedelta(minutes=30),
+    )
+    orchestrator.close("REQ-READY", opened + timedelta(minutes=31))
+
+    # (b) Missing KDE: approved partner request, corrected data, revalidation,
+    # approved submission, closed.
+    missing_ctes, missing_links = load_scenario("missing_kde")
+    orchestrator.detect_and_evaluate(
+        "REQ-REMEDIATE", "lot-bag", opened, missing_ctes, missing_links,
+        ROMAINE_EXPECTED_ROUTE, opened,
+    )
+    missing_cte = next(item for item in missing_ctes if item.id == "receive-distributor")
+    kde_draft = orchestrator.request_partner_kdes(
+        "REQ-REMEDIATE", "Distributor QA", missing_cte,
+        Approval("qa-manager", opened + timedelta(hours=1)),
+        "partner-request-v1", opened + timedelta(hours=1),
+    )
+    corrected_ctes, corrected_links = load_scenario("ready")
+    corrected_result = orchestrator.revalidate_after_partner_update(
+        "REQ-REMEDIATE", corrected_ctes, corrected_links,
+        ROMAINE_EXPECTED_ROUTE, opened + timedelta(hours=2),
+    )
+    orchestrator.submit(
+        "REQ-REMEDIATE", corrected_result,
+        Approval("food-safety-director", opened + timedelta(hours=2, minutes=15)),
+        "submit-remediated-v1", opened + timedelta(hours=2, minutes=15),
+    )
+    orchestrator.close("REQ-REMEDIATE", opened + timedelta(hours=2, minutes=16))
+
+    # (c) Transformation gap remains unresolved inside the four-hour horizon.
+    broken_ctes, broken_links = load_scenario("unlinked_transformation")
+    orchestrator.detect_and_evaluate(
+        "REQ-ESCALATE", "lot-bag", opened, broken_ctes, broken_links,
+        ROMAINE_EXPECTED_ROUTE, opened,
+    )
+    escalated = service.get("REQ-ESCALATE")
+    service.advance(
+        "REQ-ESCALATE", expected_version=escalated.version,
+        now=opened + timedelta(hours=21),
+    )
+    session.commit()
+
+    def request_trace(request_id: str, observed_at: datetime) -> dict[str, object]:
+        request = service.get(request_id)
+        events = audit_events_for(session, request_id)
+        transitions = ["open"] + [
+            event.payload["to_state"] for event in events if event.action.startswith("transition:")
+        ]
+        return {
+            "request_id": request.id,
+            "target_lot_id": request.target_lot_id,
+            "state": request.state,
+            "state_trace": transitions,
+            "time_remaining_hours": service.time_remaining(request, observed_at).total_seconds() / 3600,
+            "audit_events": [
+                {"action": event.action, "actor": event.actor, "payload": event.payload}
+                for event in events
+            ],
+        }
+
+    return {
+        "ready": request_trace("REQ-READY", opened + timedelta(minutes=31)),
+        "remediated": {
+            **request_trace("REQ-REMEDIATE", opened + timedelta(hours=2, minutes=16)),
+            "kde_request": kde_draft.model_dump(mode="json"),
+        },
+        "escalated": request_trace("REQ-ESCALATE", opened + timedelta(hours=21)),
+    }
+
+
 if __name__ == "__main__":
     import json
 
-    print(json.dumps(run_phase2_demo(), indent=2))
+    print(json.dumps({"phase2": run_phase2_demo(), "phase3": run_phase3_demo()}, indent=2))
