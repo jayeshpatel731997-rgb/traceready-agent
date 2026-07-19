@@ -17,6 +17,9 @@
 - **Near-deadline horizon:** Four hours remaining triggers deterministic escalation for unresolved requests. This is a prototype workflow assumption, not an FDA requirement.
 - **Escalation recovery:** `escalated → gathering` is allowed because `closed` is the only terminal state; this lets human-led remediation resume after escalation.
 - **Audit immutability:** The application exposes append-only creation/read helpers and ORM mutation guards reject update/delete. Database-level privileges/triggers belong to a later deployment hardening phase.
+- **API authority:** FastAPI delegates every transition and consequential action to the Phase 3 service; there is no generic transition route and no API-only submission implementation.
+- **Presentation ordering:** CTEs that share a date use a documented display precedence so the chain is readable. This ordering affects presentation only and never creates or validates an edge.
+- **Phase 4 KPI:** The headline rate is seeded requests that reached `extract_ready` within 24 hours divided by all seeded requests. The 33.3% demo value is synthetic portfolio data, not operational or regulatory evidence.
 
 Primary references:
 

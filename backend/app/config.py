@@ -70,3 +70,6 @@ DATE_INPUT_FORMATS = (
     "%Y.%m.%d",  # Synthetic receiving fixture format.
     "%m/%d/%Y",  # Explicit U.S. partner-document assumption; see DECISIONS.md.
 )
+
+# Local Vite development origins only; no wildcard browser access.
+FRONTEND_DEV_ORIGINS = ("http://localhost:5173", "http://127.0.0.1:5173")

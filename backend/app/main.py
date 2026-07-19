@@ -1,6 +1,5 @@
-"""FastAPI entrypoint stub; HTTP endpoints arrive in Phase 4."""
+"""FastAPI entrypoint."""
 
-from fastapi import FastAPI
+from .api import create_app
 
-app = FastAPI(title="TraceReady", version="0.1.0")
-
+app = create_app()

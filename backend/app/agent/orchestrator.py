@@ -69,6 +69,7 @@ class TraceabilityOrchestrator:
         approval: Approval,
         idempotency_key: str,
         now: datetime,
+        expected_version: int | None = None,
     ) -> KDERequest:
         validation = validate_kdes(cte)
         artifact = draft_kde_request(partner, cte, validation, self.ai_client)
@@ -76,7 +77,7 @@ class TraceabilityOrchestrator:
         self.service.transition(
             request_id,
             PARTNER_KDE_REQUESTED,
-            expected_version=request.version,
+            expected_version=request.version if expected_version is None else expected_version,
             now=now,
             approval=approval,
             idempotency_key=idempotency_key,
@@ -106,12 +107,15 @@ class TraceabilityOrchestrator:
         approval: Approval,
         idempotency_key: str,
         now: datetime,
+        expected_version: int | None = None,
     ) -> bool:
         if not readiness.ready:
             raise ValueError("Cannot submit an extract that deterministic readiness has blocked")
         request = self.service.get(request_id)
         _, changed = self.service.transition(
-            request_id, SUBMITTED, expected_version=request.version, now=now,
+            request_id, SUBMITTED,
+            expected_version=request.version if expected_version is None else expected_version,
+            now=now,
             approval=approval, idempotency_key=idempotency_key,
             metadata={"extract_row_count": len(readiness.extract_rows)},
         )
