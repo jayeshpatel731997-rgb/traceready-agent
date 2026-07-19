@@ -34,8 +34,8 @@ def test_mismatched_labels_and_formats_normalize_to_deterministic_match() -> Non
     receiving = to_cte_record(_extract("receiving_variant.txt", "receiving"), "receive-normalized")
     assert shipping.lot_id == receiving.lot_id == "RAW-900"
     assert shipping.shipment_link_id == receiving.shipment_link_id == "LOAD-77"
-    assert shipping.ship_from == receiving.ship_from == "farm-a"
-    assert shipping.ship_to == receiving.ship_to == "processor-b"
+    assert shipping.ship_from == receiving.ship_from == "FARM-A"
+    assert shipping.ship_to == receiving.ship_to == "PROCESSOR-B"
     assert shipping.event_date == receiving.event_date
     assert verify_traceability_chain("RAW-900", [shipping, receiving]).gaps
     assert not any(gap.gap_type == "orphan_receiving" for gap in verify_traceability_chain("RAW-900", [shipping, receiving]).gaps)

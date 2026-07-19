@@ -7,7 +7,10 @@
 - **Graph implementation:** Plain Python is sufficient for a small deterministic traversal; no graph dependency is justified.
 - **Link definition:** Shipping/receiving links require an explicit correlation key plus matching TLC, endpoints, and chronology. Transformations require explicit output/input lot rows.
 - **Accuracy:** Labeled-fixture accuracy is a synthetic regression measure, not evidence of production or regulatory accuracy.
-- **Phase 2 AI boundary:** Structured AI may normalize document labels/formats and draft prose. Confidence gates withhold absent/uncertain candidates before deterministic rules run. AI never supplies completeness, record matching, continuity, or readiness decisions.
+- **AI boundary:** Structured AI locates raw document values and drafts prose. Confidence gates withhold absent/uncertain candidates; deterministic code canonicalizes accepted identifiers/dates before unchanged completeness, matching, continuity, and readiness rules run.
+- **Identifier normalization:** NFKC, trim, uppercase, and known separator runs (whitespace, dot, underscore, slash) → one hyphen. Arbitrary punctuation is preserved. This conservatively reconciles formatting variants while limiting false matches; over-normalization remains a documented risk.
+- **No semantic aliases:** Values such as `PROC-B` and `PROCESSOR-B` remain different. Any future facility alias must come from governed master data, not AI or character normalization.
+- **Date normalization:** ISO `YYYY-MM-DD`, dotted `YYYY.MM.DD`, and explicitly assumed U.S. `MM/DD/YYYY` are accepted. Other formats are withheld as gaps rather than guessed.
 - **Mock-first execution:** `MockAIClient` is the no-key default and is explicitly used by tests/demo. The dormant real adapter uses Responses API Pydantic structured outputs with `gpt-5.6-sol`, verified against current OpenAI documentation on 2026-07-19.
 - **No sending:** KDE requests and FDA summaries are typed `draft` artifacts only. Phase 2 has no approval, state machine, sending, submission, or 24-hour-clock workflow.
 

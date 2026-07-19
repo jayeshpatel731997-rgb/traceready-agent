@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from datetime import date
 from typing import Any
 
 from pydantic import BaseModel
@@ -20,6 +19,7 @@ from ..schemas import (
     TransformationExtraction,
 )
 from .ai_client import AIClient, get_ai_client
+from ..rules.normalize import normalize_date, normalize_identifier
 
 EXTRACTION_SCHEMAS: dict[str, type[ExtractedCTE]] = {
     "harvesting": HarvestingExtraction,
@@ -65,8 +65,24 @@ def to_cte_record(extracted: ExtractedCTE, cte_id: str) -> CTERecord:
         for field in CANONICAL_KDE_FIELDS
         if _accepted(extracted, field) and getattr(extracted, field) not in (None, [], "")
     }
-    lot_id = extracted.lot_id or extracted.output_tlc or f"UNRESOLVED-{cte_id}"
-    party_id = extracted.party_id or f"UNRESOLVED-{cte_id}"
+    for field in ("tlc", "output_tlc"):
+        if field in accepted:
+            accepted[field] = normalize_identifier(accepted[field], "tlc")
+    if "input_tlcs" in accepted:
+        accepted["input_tlcs"] = [
+            normalized for value in accepted["input_tlcs"]
+            if (normalized := normalize_identifier(value, "tlc")) is not None
+        ]
+    for field in ("tlc_source_location", "ship_from", "ship_to", "location"):
+        if field in accepted:
+            accepted[field] = normalize_identifier(accepted[field], "location")
+    if "shipment_link_id" in accepted:
+        accepted["shipment_link_id"] = normalize_identifier(accepted["shipment_link_id"], "shipment_ref")
+    if "event_date" in accepted:
+        accepted["event_date"] = normalize_date(accepted["event_date"])
+
+    lot_id = normalize_identifier(extracted.lot_id or extracted.output_tlc, "lot") or f"UNRESOLVED-{cte_id}"
+    party_id = normalize_identifier(extracted.party_id, "location") or f"UNRESOLVED-{cte_id}"
     return CTERecord(
         id=cte_id,
         type=extracted.type,

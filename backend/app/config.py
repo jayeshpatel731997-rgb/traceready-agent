@@ -56,3 +56,13 @@ MIN_EXTRACTION_CONFIDENCE = 0.80
 # Verified against OpenAI's current GPT-5.6 and Structured Outputs docs. This
 # path is dormant unless a user supplies OPENAI_API_KEY in their own environment.
 OPENAI_MODEL = "gpt-5.6-sol"
+
+# Deterministic identifier normalization. Only known separator variants collapse;
+# other punctuation survives so potentially distinct identifiers do not merge.
+IDENTIFIER_SEPARATOR_PATTERN = r"[\s._/\\]+"
+IDENTIFIER_CANONICAL_SEPARATOR = "-"
+DATE_INPUT_FORMATS = (
+    "%Y-%m-%d",  # ISO 8601, preferred.
+    "%Y.%m.%d",  # Synthetic receiving fixture format.
+    "%m/%d/%Y",  # Explicit U.S. partner-document assumption; see DECISIONS.md.
+)

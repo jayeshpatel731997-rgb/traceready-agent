@@ -105,8 +105,8 @@ def get_ai_client() -> AIClient:
     return OpenAIClient() if os.getenv("OPENAI_API_KEY") else MockAIClient()
 
 
-EXTRACTION_SYSTEM_PROMPT = """Extract and normalize only facts present in the partner document into the supplied schema.
-The declared CTE type is authoritative. Normalize labels, casing, dates, units, and identifiers, but never infer record matches, completeness, chain continuity, or recall readiness. Never fabricate a missing value. For every KDE, report whether it is present and a confidence from 0 to 1; preserve low-confidence candidates but flag them."""
+EXTRACTION_SYSTEM_PROMPT = """Extract only facts present in the partner document into the supplied schema.
+The declared CTE type is authoritative. Return each extracted value faithfully as written; deterministic application code handles identifier and date canonicalization. Never infer record matches, completeness, chain continuity, or recall readiness. Never fabricate a missing value. For every KDE, report whether it is present and a confidence from 0 to 1; preserve low-confidence candidates but flag them."""
 
 NARRATIVE_SYSTEM_PROMPT = """Return only a concise narrative body. Use every deterministic fact exactly as supplied. Do not change, add, omit, or decide any TLC, date, KDE name, count, gap, or readiness state. The output is a draft and performs no external action."""
 
@@ -120,18 +120,18 @@ MOCK_EXTRACTIONS: dict[str, dict[str, Any]] = {
         "signals": _signals({"tlc":"Trace Code","tlc_source":"Packed At","tlc_source_location":"Packed At","product_description":"Commodity","quantity":"Count","unit_of_measure":"Count","location":"Packed At","event_date":"Finished","reference_doc_type":"Pack Ref","reference_doc_number":"Pack Ref"}),
     },
     "shipping_variant": {
-        "type": "shipping", "party_id": "farm-a", "lot_id": "RAW-900", "tlc": "RAW-900",
-        "tlc_source": "Farm A", "tlc_source_location": "farm-a", "product_description": "Romaine lettuce heads",
-        "quantity": 100, "unit_of_measure": "cases", "ship_from": "farm-a", "ship_to": "processor-b",
-        "event_date": "2026-07-08", "shipment_link_id": "LOAD-77", "reference_doc_type": "BOL",
-        "reference_doc_number": "BOL-0042",
+        "type": "shipping", "party_id": "FARM-A", "lot_id": "raw-900", "tlc": "raw-900",
+        "tlc_source": "Farm A", "tlc_source_location": "FARM-A", "product_description": "Romaine Lettuce Heads",
+        "quantity": 100, "unit_of_measure": "CS", "ship_from": "FARM-A", "ship_to": "PROCESSOR-B",
+        "event_date": "07/08/2026", "shipment_link_id": "load 77", "reference_doc_type": "BOL",
+        "reference_doc_number": "0042",
         "signals": _signals({"tlc":"Lot Code","tlc_source":"Code Owner","tlc_source_location":"Origin Facility","product_description":"Item Desc","quantity":"Qty","unit_of_measure":"Pack UOM","ship_from":"Origin Facility","ship_to":"Destination","event_date":"Shipped","shipment_link_id":"Load Ref","reference_doc_type":"BOL","reference_doc_number":"BOL"}),
     },
     "receiving_variant": {
-        "type": "receiving", "party_id": "processor-b", "lot_id": "RAW-900", "tlc": "RAW-900",
-        "tlc_source": "Farm A", "tlc_source_location": "farm-a", "product_description": "Romaine lettuce heads",
+        "type": "receiving", "party_id": "processor-b", "lot_id": "RAW 900", "tlc": "RAW 900",
+        "tlc_source": "FARM A", "tlc_source_location": "farm-a", "product_description": "romaine lettuce heads",
         "quantity": 100, "unit_of_measure": "cases", "ship_from": "farm-a", "ship_to": "processor-b",
-        "event_date": "2026-07-08", "shipment_link_id": "LOAD-77", "reference_doc_type": "RECEIPT",
+        "event_date": "2026.07.08", "shipment_link_id": "LOAD-77", "reference_doc_type": "RECEIPT",
         "reference_doc_number": "REC-88",
         "signals": _signals({"tlc":"Trace Lot","tlc_source":"Lot Assigned By","tlc_source_location":"From Loc","product_description":"Received Item","quantity":"Received Qty","unit_of_measure":"Units","ship_from":"From Loc","ship_to":"Received At","event_date":"Receipt Dt","shipment_link_id":"Inbound Ref","reference_doc_type":"Receipt","reference_doc_number":"Receipt"}),
     },

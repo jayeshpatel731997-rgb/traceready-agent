@@ -70,7 +70,7 @@ class KDESignal(BaseModel):
 
 
 class ExtractedCTE(BaseModel):
-    """Canonical candidate values. This type contains no compliance decision."""
+    """Raw extracted candidates. This type contains no compliance decision."""
 
     type: str
     party_id: str | None = None
@@ -83,7 +83,7 @@ class ExtractedCTE(BaseModel):
     unit_of_measure: str | None = None
     ship_from: str | None = None
     ship_to: str | None = None
-    event_date: date | None = None
+    event_date: str | date | None = None
     shipment_link_id: str | None = None
     reference_doc_type: str | None = None
     reference_doc_number: str | None = None

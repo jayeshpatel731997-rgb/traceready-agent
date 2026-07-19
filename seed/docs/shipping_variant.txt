@@ -1,6 +1,5 @@
 SYNTHETIC SHIPPING RECORD — NOT A REAL PARTNER DOCUMENT
 MOCK_FIXTURE: shipping_variant
 Lot Code = raw-900 | Item Desc = Romaine Lettuce Heads | Qty = 100 | Pack UOM = CS
-Origin Facility = FARM-A | Destination = PROC-B | Shipped = 07/08/2026
+Origin Facility = FARM-A | Destination = PROCESSOR-B | Shipped = 07/08/2026
 Load Ref = load 77 | BOL = 0042 | Code Owner = Farm A
-
