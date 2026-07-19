@@ -231,4 +231,13 @@ def run_phase3_demo() -> dict[str, object]:
 if __name__ == "__main__":
     import json
 
-    print(json.dumps({"phase2": run_phase2_demo(), "phase3": run_phase3_demo()}, indent=2))
+    phase3 = run_phase3_demo()
+    traces = [phase3["ready"], phase3["remediated"], phase3["escalated"]]
+    ready_within_window = sum("extract_ready" in trace["state_trace"] for trace in traces)
+    escalated = sum(trace["state"] == "escalated" for trace in traces)
+    kpis = {
+        "request_count": len(traces),
+        "readiness_within_24h_rate": round(100 * ready_within_window / len(traces), 1),
+        "escalation_rate": round(100 * escalated / len(traces), 1),
+    }
+    print(json.dumps({"phase2": run_phase2_demo(), "phase3": phase3, "kpi_summary": kpis}, indent=2))

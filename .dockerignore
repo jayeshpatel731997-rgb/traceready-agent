@@ -1,0 +1,14 @@
+.git
+.github
+.venv
+.pytest_cache
+.playwright-cli
+output
+frontend/node_modules
+frontend/dist
+**/__pycache__
+*.pyc
+*.db
+*.sqlite
+*.sqlite3
+.env*
